@@ -32,6 +32,22 @@ make install  # Build and install to ~/Applications
 make clean    # Remove build/ and .build/
 ```
 
+### SwiftUI macro build errors
+
+If a source build reports `plugin for module 'SwiftUIMacros' not found`, the
+selected developer tools cannot load the SwiftUI macro required by their SDK.
+This has been seen with the macOS 27 SDK and Command Line Tools. The app uses
+an alias for the `State` property wrapper to avoid that macro for tab selection;
+older source tags, including `v0.2.3`, do not include this workaround.
+
+Build the current source checkout with `make build` to use the workaround.
+If the error persists, update the developer tools to match the SDK, or select
+a matching full Xcode installation for the build:
+
+```sh
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer make build
+```
+
 ## Install
 
 To download the tagged source, build it locally, and install the app to

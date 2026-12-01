@@ -1,9 +1,12 @@
 import SwiftUI
 
+// Select the property wrapper without resolving the newer SwiftUI State macro.
+private typealias StoredState<Value> = SwiftUI.State<Value>
+
 @main
 struct HapticPianoApp: App {
     @StateObject private var piano = PianoStore()
-    @State private var selectedTab = 0
+    @StoredState private var selectedTab = 0
 
     var body: some Scene {
         WindowGroup {
